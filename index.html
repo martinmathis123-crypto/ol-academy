@@ -2,7 +2,7 @@
 <html lang="fr" class="app"><head><meta charset="utf-8"><title>OL Academy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OL Academy"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFFFFF">
-<meta name="version" content="20261228161500">
+<meta name="version" content="20261228173000">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://geo.api.gouv.fr https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icone.png">
@@ -468,7 +468,7 @@ const reposDe=x=>{const q=exo(x.n),l=D.carnet.find(l=>{const c=String(l).split('
 const enMin=n=>n<60?n+' s':Math.floor(n/60)+' min'+(n%60?' '+String(n%60).padStart(2,0):'');
 /* Chrono de repos, lancé quand une série est cochée pendant la séance. */
 let rest=0,tick;function endRest(){clearInterval(tick);rest=0;$('#rest').innerHTML=''}
-function goRest(x){rest=Date.now()+(reposDe(x)||90)*1e3;clearInterval(tick);$('#rest').innerHTML='<div class="rest"><div><div><span id="rl">Repos</span><br><b id="rt"></b></div><button data-rest="-15" aria-label="Moins 15 secondes">−15</button><button data-rest="15" aria-label="Plus 15 secondes">+15</button><button data-rest="0">Passer</button></div></div>';let vu=0;const f=()=>{const n=Math.ceil((rest-Date.now())/1e3);if(n<-60)return endRest();$('#rt').textContent=n>0?Math.floor(n/60)+':'+String(n%60).padStart(2,0):'0:00';if(n<=0){if(!vu){vu=1;navigator.vibrate?.(1000)}$('#rl').textContent='À toi'}else vu=0};f();tick=setInterval(f,250)}
+function goRest(x){rest=Date.now()+(reposDe(x)||90)*1e3;clearInterval(tick);$('#rest').innerHTML='<div class="rest"><div><div><span id="rl">Repos</span><br><b id="rt"></b></div><button data-rest="-15" aria-label="Moins 15 secondes">−15</button><button data-rest="15" aria-label="Plus 15 secondes">+15</button><button data-rest="0">Passer</button></div></div>';const f=()=>{const n=Math.ceil((rest-Date.now())/1e3);if(n<=0){endRest();if(n>-60){navigator.vibrate?.(1000);toast('Repos fini, à toi')}return}$('#rt').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,0)};f();tick=setInterval(f,250)}
 /* Écran allumé tant que la séance est ouverte à l'écran. Il peut s'éteindre à nouveau si la séance est fermée, ou après 20 min sans toucher le téléphone. Sans effet si l'iPhone refuse (mode économie d'énergie). */
 let eveil=null,eveilDem=0,touche=Date.now();
 async function resteAllume(){if(document.hidden||!$('#sheet [data-ck]')||Date.now()-touche>12e5){const w=eveil;eveil=null;w?.release().catch(()=>{});return}
@@ -614,10 +614,10 @@ function tunnel(){
   c.save();c.beginPath();c.rect(0,0,W,H);const o1=P(-OX,OH,Z),o2=P(OX,0,Z);c.rect(o1[0],o1[1],o2[0]-o1[0],o2[1]-o1[1]);c.clip('evenodd');
   c.fillStyle='#FFFFFF';c.fillRect(0,0,W,H);
   mur([P(-X,0,n),P(-X,HT,n),P(-X,HT,Z),P(-X,0,Z)],'#C3CCE6','#FFFFFF',Math.min(0,l1-W*.6),0,l1,0);mur([P(X,0,n),P(X,HT,n),P(X,HT,Z),P(X,0,Z)],'#C3CCE6','#FFFFFF',Math.max(W,l2+W*.6),0,l2,0);
-  mur([P(-X,0,n),P(X,0,n),P(X,0,Z),P(-X,0,Z)],'#A9B2CC','#E6EAF5',0,H,0,yb);mur([P(-X,HT,n),P(X,HT,n),P(X,HT,Z),P(-X,HT,Z)],'#AEB8D8','#EEF1FA',0,0,0,yh);
+  mur([P(-X,0,n),P(X,0,n),P(X,0,Z),P(-X,0,Z)],'#141A33','#2C3763',0,H,0,yb);mur([P(-X,HT,n),P(X,HT,n),P(X,HT,Z),P(-X,HT,Z)],'#AEB8D8','#EEF1FA',0,0,0,yh);
   const i0=Math.floor((av+n)/PAS),i1=Math.floor((av+Z)/PAS);
   for(let i=i1;i>=i0;i--){const za=i*PAS-av,zb=za+PAS,k=Math.max(za,n);
-   if(za>n){for(const s of [-1,1])poly([P(s*X,0,za),P(s*X,HT,za),P(s*X,HT,Math.min(Z,za+.09)),P(s*X,0,Math.min(Z,za+.09))],'#AAB4D6');poly([P(-X,0,za),P(X,0,za),P(X,0,Math.min(Z,za+.04)),P(-X,0,Math.min(Z,za+.04))],'#8C97B8')}
+   if(za>n){for(const s of [-1,1])poly([P(s*X,0,za),P(s*X,HT,za),P(s*X,HT,Math.min(Z,za+.09)),P(s*X,0,Math.min(Z,za+.09))],'#AAB4D6');poly([P(-X,0,za),P(X,0,za),P(X,0,Math.min(Z,za+.04)),P(-X,0,Math.min(Z,za+.04))],'#33458A')}
    /* néon */
    const zn=za+PAS/2;if(zn>n&&zn+.28<Z){const L=[P(-1.3,HT,zn),P(1.3,HT,zn),P(1.3,HT,zn+.28),P(-1.3,HT,zn+.28)];c.save();c.globalAlpha=.22;const [gx,gy]=P(0,HT,zn),q=1.9*f/zn,g=c.createRadialGradient(gx,gy,0,gx,gy,q);g.addColorStop(0,'#CFE0FF');g.addColorStop(1,'#CFE0FF00');c.fillStyle=g;c.fillRect(gx-q,gy,2*q,q);c.restore();c.globalAlpha=Math.min(1,Math.max(.25,(zn-.4)/2));poly(L,'#F4F8FF');c.globalAlpha=1}
    /* noms sur les murs, par bandes verticales pour garder la perspective */
@@ -625,12 +625,11 @@ function tunnel(){
     for(let j=0;j<m;j++){const e1=a+(b-a)*j/m,e2=a+(b-a)*(j+1)/m;if(e1<n)continue;const u=P(s*X,0,e1)[0],v=P(s*X,0,e2)[0];if(Math.max(u,v)<0||Math.min(u,v)>W)continue;const zm=(e1+e2)/2,yt=P(0,2.42,zm)[1],yy=P(0,.75,zm)[1],w=T.width/m;c.drawImage(T,s<0?j*w:T.width-(j+1)*w,0,w,T.height,Math.min(u,v),yt,Math.abs(v-u)+.6,yy-yt)}}}
   /* scapulaire : une bande rouge et une bande bleue côte à côte */
   for(const s of [-1,1]){poly([P(s*X,.46,n),P(s*X,.66,n),P(s*X,.66,Z),P(s*X,.46,Z)],'#DA001A');poly([P(s*X,.26,n),P(s*X,.46,n),P(s*X,.46,Z),P(s*X,.26,Z)],'#14387F')}
-  /* tapis rouge : ombre, ourlet foncé, tapis uni et passages d'aspirateur à peine visibles qui défilent */
-  const bande=(x,col,a=n,b=Z)=>poly([P(-x,0,a),P(x,0,a),P(x,0,b),P(-x,0,b)],col),TX=.85;
-  bande(TX+.09,'#0E1F5C1F');bande(TX+.03,'#7D0514');let g=c.createLinearGradient(0,H,0,yb);g.addColorStop(0,'#A30A1E');g.addColorStop(1,'#D8152F');bande(TX-.03,g);
-  for(let i=Math.floor((av+n)/1.6);i<=Math.floor((av+Z)/1.6);i++){const a=Math.max(n,i*1.6-av),b=Math.min(Z,(i+1)*1.6-av);if(i&1&&b>a)bande(TX-.03,'#0000000D',a,b)}
+  /* sol bleu nuit du club : bande blanche, rouge, filet blanc, bleue, blanche au milieu */
+  const bande=(x,y,col)=>poly([P(x,0,n),P(y,0,n),P(y,0,Z),P(x,0,Z)],col);let g;
+  bande(-.27,.27,'#F4F6FB');bande(-.16,-.013,'#D0142C');bande(.013,.16,'#1B3F9C');
   /* lumière du stade qui entre par la sortie, encadrement et titre */
-  g=c.createLinearGradient(0,yb,0,yb+(H-yb)*.45);g.addColorStop(0,'#F2FFF466');g.addColorStop(1,'#F2FFF400');bande(X,g);
+  g=c.createLinearGradient(0,yb,0,yb+(H-yb)*.45);g.addColorStop(0,'#DCE8FF40');g.addColorStop(1,'#DCE8FF00');bande(-X,X,g);
   poly([P(-X,0,Z),P(-X,HT,Z),P(X,HT,Z),P(X,0,Z)],'#FFFFFF');
   if(tit){const a=P(-.62,HT-.07,Z),b=P(.62,OH+.09,Z);c.drawImage(tit,a[0],a[1],b[0]-a[0],b[1]-a[1])}
   c.restore();
