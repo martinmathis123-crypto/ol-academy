@@ -2,7 +2,7 @@
 <html lang="fr" class="app"><head><meta charset="utf-8"><title>OL Academy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OL Academy"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFFFFF">
-<meta name="version" content="20261228173000">
+<meta name="version" content="20261228180000">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://geo.api.gouv.fr https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icone.png">
@@ -552,8 +552,17 @@ function tunnel(){
  const X=2.3,HT=2.9,OX=1.75,OH=2.45,EY=1.65,PAS=3.2,box=document.createElement('div'),cv=document.createElement('canvas'),c=cv.getContext('2d');if(!c)return null;
  box.id='tun';box.innerHTML='<p>Je charge ta journée…</p>';box.prepend(cv);document.body.append(box);
  const toile=(w,h,f)=>{const k=document.createElement('canvas');k.width=w;k.height=h;f(k.getContext('2d'));return k},st=Object.values(JO).map(j=>String(j[1]));
- let N=[],tit=null,img=null;const ph=!GAS&&fond('charge');if(ph){const i=new Image();i.onload=()=>img=i;i.src=ph}
- const F='"Sofia Sans Extra Condensed","Avenir Next Condensed",Impact,sans-serif',ecrit=()=>{N=EQ.split('|').map(p=>{const [n,m]=p.split(':'),e=st.includes(n);return toile(440,320,g=>{g.textAlign='center';g.fillStyle=e?'#DA001A':'#14387F';g.font='900 250px '+F;g.fillText(n,220,196);g.font='900 92px '+F;g.fillText(m.toUpperCase(),220,296,430)})});tit=toile(900,200,g=>{g.textAlign='center';g.fillStyle='#DA001A';g.font='900 210px '+F;g.fillText('OL ACADEMY',450,176,880)})};
+ let N=[],mural=null,tit=null,img=null;const ph=!GAS&&fond('charge');if(ph){const i=new Image();i.onload=()=>img=i;i.src=ph}
+ const F='"Sofia Sans Extra Condensed","Avenir Next Condensed",Impact,sans-serif',LOGO=5;
+ const ecrit=()=>{
+  /* mur rouge, 12,8 m de fresque : devise, quatre valeurs en lettres blanches en relief, trame de points */
+  mural=toile(3200,725,g=>{for(let x=0;x<3200;x+=13)for(let y=330;y<725;y+=13){const q=Math.sin(x/3200*6*Math.PI+1)*.5+.5,e=(y-330)/395*q*4.6;if(e>.6){g.fillStyle='#5E0612AA';g.beginPath();g.arc(x+(y%2?6:0),y,e,0,7);g.fill()}}
+   const l=(t,x,y,h,w)=>{g.font='900 '+h+'px '+F;g.fillStyle='#4E0410';for(let k=7;k>0;k--)g.fillText(t,x-k,y+k,w);g.fillStyle='#FFFFFF';g.fillText(t,x,y,w)};
+   l("NOUS SOMMES L'OLYMPIQUE LYONNAIS",120,250,215,2960);['EXCELLENCE','ÉDUCATION','CULTURE','SOLIDARITÉ'].forEach((t,i)=>{g.font='600 50px '+F;g.fillStyle='#FFFFFFD9';g.fillText(t.toLowerCase(),i*800+124,356);l(t,i*800+120,490,165,600)})});
+  N=EQ.split('|').map(p=>{const [n,m]=p.split(':'),e=st.includes(n);return toile(440,320,g=>{g.textAlign='center';g.fillStyle=e?'#C8102A':'#14265E';g.font='900 250px '+F;g.fillText(n,220,196);g.font='900 92px '+F;g.fillText(m.toUpperCase(),220,296,430)})});
+  const blason=toile(440,320,g=>{const p=(k)=>{g.beginPath();g.moveTo(110+k,24+k);g.lineTo(330-k,24+k);g.lineTo(330-k,210);g.quadraticCurveTo(326-k,268-k,220,300-k);g.quadraticCurveTo(114+k,268-k,110+k,210);g.closePath()};g.shadowColor='#FFF6DC';g.shadowBlur=26;p(0);g.fillStyle='#E9C46A';g.fill();g.fill();g.shadowBlur=0;p(7);g.fillStyle='#1B3F9C';g.fill();g.save();g.clip();g.fillStyle='#D0142C';g.fillRect(100,20,240,96);g.fillStyle='#E9C46A';g.fillRect(100,114,240,6);g.restore();g.textAlign='center';g.fillStyle='#fff';g.font='900 74px '+F;g.fillText('ACADEMY',220,96,190);g.font='900 176px '+F;g.fillText('OL',220,254,150)});
+  for(let i=1;i<N.length;i+=LOGO)N.splice(i,0,blason);
+  tit=toile(900,200,g=>{g.fillStyle='#E9C46A';g.fillRect(0,0,900,200);g.fillStyle='#D0142C';g.fillRect(9,9,882,182);g.textAlign='center';g.fillStyle='#fff';g.font='900 196px '+F;g.fillText('OL ACADEMY',450,168,820)})};
  ecrit();document.fonts?.load('900 90px "Sofia Sans Extra Condensed"').then(ecrit,()=>{});
  /* Le stade, inspiré du Groupama Stadium un soir de match : gradins en cuvette, loges, toit ovale blanc, halo vitré, dix-huit mâts et leurs câbles. */
  const TAU=2*Math.PI,NS=120,anneau=(a,b,h,n,t)=>{const u=Math.cos(t),v=Math.sin(t),r=(Math.abs(u/a)**n+Math.abs(v/b)**n)**(-1/n);return [r*u,h,r*v]};
@@ -613,24 +622,24 @@ function tunnel(){
   const mur=(L,a,b,x0,y0,x1,y1)=>{const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,a);g.addColorStop(1,b);poly(L,g)},l1=P(-X,EY,Z)[0],l2=P(X,EY,Z)[0],yb=P(0,0,Z)[1],yh=P(0,HT,Z)[1];
   c.save();c.beginPath();c.rect(0,0,W,H);const o1=P(-OX,OH,Z),o2=P(OX,0,Z);c.rect(o1[0],o1[1],o2[0]-o1[0],o2[1]-o1[1]);c.clip('evenodd');
   c.fillStyle='#FFFFFF';c.fillRect(0,0,W,H);
-  mur([P(-X,0,n),P(-X,HT,n),P(-X,HT,Z),P(-X,0,Z)],'#C3CCE6','#FFFFFF',Math.min(0,l1-W*.6),0,l1,0);mur([P(X,0,n),P(X,HT,n),P(X,HT,Z),P(X,0,Z)],'#C3CCE6','#FFFFFF',Math.max(W,l2+W*.6),0,l2,0);
-  mur([P(-X,0,n),P(X,0,n),P(X,0,Z),P(-X,0,Z)],'#141A33','#2C3763',0,H,0,yb);mur([P(-X,HT,n),P(X,HT,n),P(X,HT,Z),P(-X,HT,Z)],'#AEB8D8','#EEF1FA',0,0,0,yh);
+  mur([P(-X,0,n),P(-X,HT,n),P(-X,HT,Z),P(-X,0,Z)],'#4A0713','#D3132D',Math.min(0,l1-W*.6),0,l1,0);mur([P(X,0,n),P(X,HT,n),P(X,HT,Z),P(X,0,Z)],'#77738F','#D6D3E4',Math.max(W,l2+W*.6),0,l2,0);
+  mur([P(-X,0,n),P(X,0,n),P(X,0,Z),P(-X,0,Z)],'#141A33','#2C3763',0,H,0,yb);mur([P(-X,HT,n),P(X,HT,n),P(X,HT,Z),P(-X,HT,Z)],'#14111C','#443C55',0,0,0,yh);
   const i0=Math.floor((av+n)/PAS),i1=Math.floor((av+Z)/PAS);
   for(let i=i1;i>=i0;i--){const za=i*PAS-av,zb=za+PAS,k=Math.max(za,n);
-   if(za>n){for(const s of [-1,1])poly([P(s*X,0,za),P(s*X,HT,za),P(s*X,HT,Math.min(Z,za+.09)),P(s*X,0,Math.min(Z,za+.09))],'#AAB4D6');poly([P(-X,0,za),P(X,0,za),P(X,0,Math.min(Z,za+.04)),P(-X,0,Math.min(Z,za+.04))],'#33458A')}
-   /* néon */
-   const zn=za+PAS/2;if(zn>n&&zn+.28<Z){const L=[P(-1.3,HT,zn),P(1.3,HT,zn),P(1.3,HT,zn+.28),P(-1.3,HT,zn+.28)];c.save();c.globalAlpha=.22;const [gx,gy]=P(0,HT,zn),q=1.9*f/zn,g=c.createRadialGradient(gx,gy,0,gx,gy,q);g.addColorStop(0,'#CFE0FF');g.addColorStop(1,'#CFE0FF00');c.fillStyle=g;c.fillRect(gx-q,gy,2*q,q);c.restore();c.globalAlpha=Math.min(1,Math.max(.25,(zn-.4)/2));poly(L,'#F4F8FF');c.globalAlpha=1}
-   /* noms sur les murs, par bandes verticales pour garder la perspective */
-   if(N.length)for(const s of [-1,1]){const T=N[(((i*2+(s>0?1:0))%N.length)+N.length)%N.length],a=za+.42,b=zb-.36,x1=P(s*X,0,Math.max(a,n))[0],x2=P(s*X,0,b)[0];if(b<=n||b>Z)continue;const m=Math.max(4,Math.min(56,Math.abs(Math.min(W,Math.max(0,x1))-Math.min(W,Math.max(0,x2)))/2|0));
-    for(let j=0;j<m;j++){const e1=a+(b-a)*j/m,e2=a+(b-a)*(j+1)/m;if(e1<n)continue;const u=P(s*X,0,e1)[0],v=P(s*X,0,e2)[0];if(Math.max(u,v)<0||Math.min(u,v)>W)continue;const zm=(e1+e2)/2,yt=P(0,2.42,zm)[1],yy=P(0,.75,zm)[1],w=T.width/m;c.drawImage(T,s<0?j*w:T.width-(j+1)*w,0,w,T.height,Math.min(u,v),yt,Math.abs(v-u)+.6,yy-yt)}}}
-  /* scapulaire : une bande rouge et une bande bleue côte à côte */
-  for(const s of [-1,1]){poly([P(s*X,.46,n),P(s*X,.66,n),P(s*X,.66,Z),P(s*X,.46,Z)],'#DA001A');poly([P(s*X,.26,n),P(s*X,.46,n),P(s*X,.46,Z),P(s*X,.26,Z)],'#14387F')}
+   if(za>n){poly([P(X,0,za),P(X,HT,za),P(X,HT,Math.min(Z,za+.03)),P(X,0,Math.min(Z,za+.03))],'#5F5B7A55');poly([P(-X,0,za),P(X,0,za),P(X,0,Math.min(Z,za+.04)),P(-X,0,Math.min(Z,za+.04))],'#33458A')}
+   /* spots encastrés, de chaque côté de la bande lumineuse */
+   for(const [x,k] of [[-1.55,.8],[-1.55,2.4],[1.75,1.6]]){const zs=za+k;if(zs<n+.3||zs>Z-.2)continue;const [gx,gy]=P(x,HT,zs),e=.085*f/zs,y=Math.max(1,Math.abs(P(x,HT,zs+.09)[1]-P(x,HT,zs-.09)[1])/2);c.fillStyle='#FFD9C41F';c.beginPath();c.ellipse(gx,gy,e*2.6,y*2.6,0,0,7);c.fill();c.fillStyle='#8D7F8C';c.beginPath();c.ellipse(gx,gy,e*1.3,y*1.3,0,0,7);c.fill();c.fillStyle='#FFF1E4';c.beginPath();c.ellipse(gx,gy,e*.8,y*.8,0,0,7);c.fill()}
+   /* murs, par bandes verticales pour garder la perspective : fresque à gauche, joueurs et blason à droite */
+   for(const s of [-1,1]){const T=s<0?mural:N[((i%N.length)+N.length)%N.length];if(!T)continue;const G=s<0,a=G?za:za+.42,b=G?zb:zb-.36,sx=G?(((i%4)+4)%4)*800:0,sw=G?800:T.width,h1=G?HT:2.42,h0=G?0:.75;if(b<=n||a>=Z||!G&&b>Z)continue;const x1=P(s*X,0,Math.max(a,n))[0],x2=P(s*X,0,b)[0],m=Math.max(6,Math.min(220,Math.abs(Math.min(W,Math.max(0,x1))-Math.min(W,Math.max(0,x2)))|0));
+    for(let j=0;j<m;j++){const e1=a+(b-a)*j/m,e2=a+(b-a)*(j+1)/m;if(e1<n||e2>Z)continue;const u=P(s*X,0,e1)[0],v=P(s*X,0,e2)[0];if(Math.max(u,v)<0||Math.min(u,v)>W)continue;const zm=(e1+e2)/2,yt=P(0,h1,zm)[1],yy=P(0,h0,zm)[1],w=sw/m;c.drawImage(T,G?sx+j*w:T.width-(j+1)*w,0,w,T.height,Math.min(u,v),yt,Math.abs(v-u)+.6,yy-yt)}}}
+  /* bande lumineuse continue au plafond, blanche avec une pointe de rose et de bleu, et son halo */
+  const led=(x,y,col)=>poly([P(x,HT,n),P(y,HT,n),P(y,HT,Z),P(x,HT,Z)],col);{const q=c.createLinearGradient(0,0,0,yh);q.addColorStop(0,'#E9C6E8');q.addColorStop(.45,'#FFFFFF');q.addColorStop(1,'#CFE0FF');led(-.34,.34,'#B9A8E014');led(-.25,.25,'#C9BCF022');led(-.16,.16,q)}
   /* sol bleu nuit du club : bande blanche, rouge, filet blanc, bleue, blanche au milieu */
   const bande=(x,y,col)=>poly([P(x,0,n),P(y,0,n),P(y,0,Z),P(x,0,Z)],col);let g;
   bande(-.27,.27,'#F4F6FB');bande(-.16,-.013,'#D0142C');bande(.013,.16,'#1B3F9C');
   /* lumière du stade qui entre par la sortie, encadrement et titre */
   g=c.createLinearGradient(0,yb,0,yb+(H-yb)*.45);g.addColorStop(0,'#DCE8FF40');g.addColorStop(1,'#DCE8FF00');bande(-X,X,g);
-  poly([P(-X,0,Z),P(-X,HT,Z),P(X,HT,Z),P(X,0,Z)],'#FFFFFF');
+  poly([P(-X,0,Z),P(-X,HT,Z),P(X,HT,Z),P(X,0,Z)],'#B7B3CB');
   if(tit){const a=P(-.62,HT-.07,Z),b=P(.62,OH+.09,Z);c.drawImage(tit,a[0],a[1],b[0]-a[0],b[1]-a[1])}
   c.restore();
   /* éblouissement : fort de loin, il tombe quand on approche */
