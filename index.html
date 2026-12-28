@@ -2,7 +2,7 @@
 <html lang="fr" class="app"><head><meta charset="utf-8"><title>OL Academy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OL Academy"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFFFFF">
-<meta name="version" content="20261229140000">
+<meta name="version" content="20261229150000">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://upload.wikimedia.org; connect-src 'self' https://fr.wikipedia.org https://geo.api.gouv.fr https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icone.png">
@@ -1032,8 +1032,98 @@ const PIECES=ALBUM.flatMap(([l,T])=>Object.entries(T).flatMap(([e,v])=>v.split('
 const ICONES={'Légendes de l’OL':'8:Juninho:Lyon|10:Benzema:Lyon|10:Lacazette:Lyon|14:Govou:Lyon|1:Coupet:Lyon|3:Cris:Lyon|1:Lloris:Lyon|18:Fekir:Lyon','Légendes des Bleus':'10:Zidane:France|10:Platini:France|12:Henry:France|15:L. Thuram:France|4:Vieira:France|16:Barthez:France|8:Desailly:France|6:Makélélé:France','Légendes du Brésil':'10:Pelé:Brésil|9:Ronaldo:Brésil|11:Romário:Brésil|10:Rivaldo:Brésil|6:R. Carlos:Brésil|2:Cafu:Brésil|8:Kaká:Brésil|10:Zico:Brésil','Italie et Argentine':'3:Maldini:Italie|1:Buffon:Italie|21:Pirlo:Italie|10:Baggio:Italie|10:Totti:Italie|10:Maradona:Argentine|9:Batistuta:Argentine|10:Riquelme:Argentine','Légendes d’Europe':'14:Cruyff:Pays-Bas|10:Gullit:Pays-Bas|5:Beckenbauer:Allemagne|13:Müller:Allemagne|7:Figo:Portugal|6:Iniesta:Espagne|8:Xavi:Espagne|7:Beckham:Angleterre'};
 for(const [g,v] of Object.entries(ICONES))for(const x of v.split('|')){const [n,m,e]=x.split(':');PIECES.push({l:'Icônes',g,e,n,m,r:5})}
 Object.assign(JOUEURS,Object.fromEntries(['Juninho~Juninho (football, 1975)','Benzema~Karim Benzema','Lacazette~Alexandre Lacazette','Govou~Sidney Govou','Coupet~Grégory Coupet','Cris~Cris (football)','Lloris~Hugo Lloris','Fekir~Nabil Fekir'].map(x=>{const [n,t]=x.split('~');return [n+'|Lyon',{t}]})));
+/* Transferts : « -équipe|nom » a quitté le club (la carte reste à sa place pour qui l'a déjà, mais ne se gagne plus), « +équipe|numéro|nom|niveau|page » arrive, toujours à la fin. « @équipe » reprend la fiche de l'ancien club. */
+for(const x of `-Lyon|Fofana
+-Troyes|Odede
+-Le Havre|Kyeremeh
+-Le Havre|Doucouré
+-Le Havre|Argney
+-Montpellier|Ndiaye
+-Reims|Sylla
+-Reims|Salama
+-Dunkerque|Robinet
+-Annecy|Hamed Touré
+-Guingamp|Abdallah
+-Boulogne|Kimpembe
+-Brentford|Pinnock
+-Hull City|Ömür
+-Nottingham|Morato
+-Bilbao|Boiro
+-Alavés|Pacheco
+-Espanyol|Pickel
+-Espanyol|Roca
+-Espanyol|Romero
+-Santander|Puerta
+-Leverkusen|Augusto
+-Leverkusen|Tape
+-Leverkusen|Belocian
+-Union Berlin|Leite
+-Union Berlin|Král
+-AC Milan|Odogu
+-Lazio|Romagnoli
+-Bologne|Lucumí
+-Cagliari|Belotti
+-Cagliari|Borrelli
+-Cagliari|Mazzitelli
+-Cagliari|Dossena
+-Cagliari|Sulemana
+-Cagliari|Zappa
+-Cagliari|Pavoletti
+-Fiorentina|Guðmundsson
+-Fiorentina|Kean
+-Udinese|Buksa
+-Udinese|Goglichidze
+-Udinese|Camara
+-Venezia|Farji
+-Venezia|Bjarkason
+-Parme|Benedyczak
+-Parme|Guaita
+-Parme|Ondrejka
+-Parme|Oristanio
+-Clermont|Konaté
++Sunderland|39|Fofana|2|@Lyon
++Nantes|27|Robinet|2|@Dunkerque
++Coventry|2|Pinnock|1|@Brentford
++Real Sociedad|16|Pacheco|2|@Alavés
++Santander|24|Belocian|1|@Leverkusen
++Lazio|2|Leite|3|@Union Berlin
++Sassuolo||Sulemana|1|@Cagliari
++Lazio|80|Guðmundsson|2|@Fiorentina
++Côme|90|Kean|1|@Fiorentina
++Monza|2|Goglichidze|1|@Udinese
++Torino|11|Oristanio|1|@Parme
++Cagliari|8|Adopo|1|Michel Adopo
++Cagliari|31|Mendy|1|Paul Mendy
++Cagliari|32|Zé Pedro|1|Zé Pedro
++Cagliari|26|Mina|1|Yerry Mina
++Cagliari|17|Felici|1|Mattia Felici
++Cagliari||Fazzini|1|Jacopo Fazzini
++Espanyol|19|González|1|Urko González
++Espanyol|24|Dolan|1|Tyrhys Dolan
++Espanyol|10|Lozano|1|Pol Lozano
++Le Havre|14|Ndiaye|1|Rassoul Ndiaye
++Le Havre|26|Ebonog|1|Simon Ebonog
++Fiorentina|44|Fagioli|2|Nicolò Fagioli
++Fiorentina|14|Atta|2|Arthur Atta
++Fiorentina|32|Pellegrino|2|Mateo Pellegrino
++Udinese|28|Solet|2|Oumar Solet
++Udinese|10|Zaniolo|2|Nicolò Zaniolo
++Udinese|13|Bertola|1|Nicolò Bertola
++Union Berlin|8|Khedira|1|Rani Khedira
++Union Berlin|19|Haberer|1|Janik Haberer
++Parme|23|Elphege|1|Nesta Elphege
++Bologne|7|Orsolini|2|Riccardo Orsolini
++Brentford|33|Kayode|2|Michael Kayode
++Nottingham|31|Milenković|2|Nikola Milenković
++Alavés|7|Pérez|1|Ángel Pérez
++Hull City|28|Ansah|1|Ilyas Ansah`.split('\n')){const [e,a,m,r,pg]=x.slice(1).split('|');if(x[0]==='-'){PIECES.find(p=>p.e===e&&p.m===a&&!p.g).x=1;continue}
+ const l=ALBUM.find(([,T])=>T[e])[0];PIECES.push({l,e,n:a,m,r:+r});JOUEURS[m+'|'+e]=pg[0]==='@'?JOUEURS[m+'|'+pg.slice(1)]||JOUEURS[m]||{}:{t:pg}}
+/* Valeur Transfermarkt (juillet 2026) de chaque carte, une lettre par carte dans l'ordre de PIECES : 25 000 € × 2^(rang/4), « - » si inconnue. Or dès 50 M€, argent dès 15 M€. */
+{const V='vpypwxyvovvynrssg-mqrjphjfpqclnlbiedbhcdiE---I--fIidjnpolpkYjjjljlghbgOfKVYjEWclmorrmdjlYl-nlldd-gjlYc-K-----hZfj-ikYgcmddhqojjldkdkhmcjolpohd-VKRIhcZfZlnZgZYgcdbIhYffWhhMnfbncmWkZfnlhjg-mfifhlY-ZfdVVR-N-bNM--c--g-Q-d-Q-qdnlclPfpmkfidbdnRjgSdVZdZdb-bVbVdffbgRRZZMObcfZZgZcYddUGON--Y-O--RKKQW-I-ZE-e-Ei-ccV--UPN-ZTVfj--UVR--YO---R-K-Q----NV-SNIT--Q-E-N-Y-----Z--RWRKPQ----R--S-MV-------dO-----PR-IhdVZ-ZEVUZZTSK---OKg--T-R-M-M-OhO-M-P--RPN-ROZRZMW-A---OKRX-YZ----rsu0vuuuusjOvrpsgsunvs-b--ppwuwtttxrpsufrrsoshsuurp-llwwvutvkdsqokoeppcuqnvhZfdpRkptvwtwvqrsspWvcrorqRjjoocnporbhlqoqntpkrnnfkrnpjnoplnjonkkkqdtplcphlZSdYZ-TlbVmdhqprrrmkldlonhprponpqmlnpojnsqloQkonprplplufnnkjrfqponlrhopnnmpmqGW-jliZ-hg-ajrquqmhonsphppUhponlhWnljnpppjuroplgknholhjlVlxyvztuvnntsrrkrssnnqgdovnrvy0usqths-pwmfUrhtqltprd--fsmrlnwrcjnnprYp-qqrnrn---nnohrhpchVYdffQZVbYglc--f-dberdabormjchhgdc-lgldak-pkbkld-hhrooghil-lnijoVcfgVdjOhfabVdhfjTcZolZbcmccZbbbbbj---TbZ-c-geYZYm-gVd-bhVdhZYRYldcV-ZdfiiWjggdbXVjVZckgbMheWeklljfV-fYcQhihlZbdOeOkZhYUXZQh-Z-RYY-gduqtwuyrnpmrrmjRprdmtrvrsrsprgomhnqqnncno-OMRjbl-n-jrgpqmonrgmnnnYnhhhn-nYflTrNlknZWjkhjhhAlposflpknolflhgkndYfjbkVZS-dQdWU-VllTodkjpmnfhZgdfdldZ-ZbqjbjldToi-fdcceZirbi-WRhYhrZfhYZqnZcojrkhlhkmfWhhmhdVdRO----d-Q-YVVaYgdO-XZgkSbZkcdenjihYbhcffZhd-svlsmsrtjpkjrnOqnqcknscpprmdnmrnVkni-pmof-onpgemgllUqopnupqpkllnljmhYnmnMZmnspnhVhprhthjlMlnnjQklnfklpnnhdnhnghlhbkgolfrmhqcsqhlqphopqdngZdnZTea-RScZMblmdZjhhhkenkpporlpqndpbfVjbgkl-f-cfh-UhP-gfbYchldWggdcSlWhdgZhkhdahhjecdZiYmhOUdVcUdfYYddnkliphnnrgUdcdhdjeYeKffXZVYYYTdXgldZfZQcgffwuzydnwxlupyuhurfwlrvuvkptsr0ynsrsjqysyvkxwtxrutdpqswswnrlvhtsqocvmjjqeqlmhpgmurUmo0trppeRrgrdrp----------------------------------------pRcfkkgkpdfhhLbbikjghelolnlhZZdlrpck',AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';PIECES.forEach((p,i)=>{if(p.r===5)return;const k=AB.indexOf(V[i]);p.v=k<0?0:.025*2**(k/4);p.r=p.v>=48?3:p.v>=14.5?2:1})}
+/* Chances : à niveau égal, plus un joueur vaut cher, plus il est rare. */
+const poidsC=i=>PIECES[i].r===5?1:Math.max(PIECES[i].v,2)**-1.5,pioche=T=>{let x=Math.random()*T.reduce((a,i)=>a+poidsC(i),0);for(const i of T)if((x-=poidsC(i))<0)return i;return T.at(-1)};
 /* Ordre de tirage : mélangé une fois pour toutes, donc jamais de double et la même collection à chaque ouverture. */
-const TIRAGE=(()=>{let s=2265;const o=PIECES.map((_,i)=>i),al=()=>(s=s*48271%2147483647)/2147483647;const NB=o.length-40;for(const [a,b] of [[0,NB],[NB,o.length]])for(let i=b-1;i>a;i--){const j=a+Math.floor(al()*(i-a+1));[o[i],o[j]]=[o[j],o[i]]}return o})();
+const TIRAGE=(()=>{let s=2265;const o=PIECES.map((_,i)=>i).filter(i=>!PIECES[i].x).sort((a,b)=>(PIECES[a].r===5)-(PIECES[b].r===5)),al=()=>(s=s*48271%2147483647)/2147483647;const NB=o.length-40;for(const [a,b] of [[0,NB],[NB,o.length]])for(let i=b-1;i>a;i--){const j=a+Math.floor(al()*(i-a+1));[o[i],o[j]]=[o[j],o[i]]}return o})();
 /* Ce qui donne une carte : une au plus par exercice et par séance. Bronze toutes les 3 répétitions gagnées par série sur la même charge, argent pour une charge jamais faite, or tous les 25 % de plus que la première notée, icône quand elle double. Les défis de régularité et de la semaine donnent un booster, jamais un joueur en plus. */
 const REGLES=['3 répétitions de plus par série sur la même charge, 12 tonnes ou 10 séances sur un exercice, et les premiers paliers des objectifs uniques.','Objectifs qui se refont : une charge jamais faite sur un exercice.','Objectifs uniques : charge à +25, 50 ou 75 % de tes débuts, tonnes, développé couché, jours spéciaux.','','Les plus gros objectifs uniques : charge doublée, 120 kg au développé couché, 1000 tonnes en tout.'];
 /* Objectifs uniques : [clé, libellé, rareté, famille, mesure, seuil]. Les paliers d'une même famille passés le même jour donnent une seule carte, la plus rare. */
@@ -1115,8 +1205,8 @@ function progres(dep){const E=[];for(const [t] of TYPES)for(const [ro] of rooms(
  return E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 /* Album gardé dans le téléphone : L = cartes gagnées avec leur origine, dep = première charge notée. Rien n'est repris quand un vieux bilan sort du carnet.
    v = version de la règle : un album d'une règle plus ancienne est refait une seule fois (3 = tirage au hasard total, 4 = icônes plus dures : jamais de recalcul : une carte gagnée est gardée à vie, décision de Maxime). */
-const REGLE=4;
-const cle=p=>p.g||p.e,EQUIPES=(()=>{const M=new Map();PIECES.forEach((p,i)=>{const c=cle(p);(M.get(c)||M.set(c,{l:p.l,I:[]}).get(c)).I.push(i)});return M})(),aNb=(e,eu)=>EQUIPES.get(e).I.filter(i=>eu.has(i)).length,LIGUES=[...ALBUM.map(x=>x[0]),'Icônes'];
+const REGLE=5;
+const cle=p=>p.g||p.e,EQUIPES=(()=>{const M=new Map();PIECES.forEach((p,i)=>{if(p.x)return;const c=cle(p);(M.get(c)||M.set(c,{l:p.l,I:[]}).get(c)).I.push(i)});return M})(),aNb=(e,eu)=>EQUIPES.get(e).I.filter(i=>eu.has(i)).length,LIGUES=[...ALBUM.map(x=>x[0]),'Icônes'];
 /* Équipe commencée la plus proche d'être complète (icônes à part). */
 const enTete=eu=>{let m=null,x=0;for(const [e,{l,I}] of EQUIPES){if(l==='Icônes')continue;const n=I.filter(i=>eu.has(i)).length,q=n/I.length;if(n&&q<1&&q>x){x=q;m=e}}return m};
 /* Équipes et championnats terminés : chacun donne sa carte. */
@@ -1124,8 +1214,8 @@ const complets=eu=>{const E=[...EQUIPES].filter(([e,{I}])=>I.every(i=>eu.has(i))
 const COUPE='<path d="M40 34h40c0 26-6 42-20 44-14-2-20-18-20-44Zm-3 5H27c0 14 6 22 15 24M83 39h10c0 14-6 22-15 24M56 77h8v12h-8zM44 89h32v9H44z" fill="#FFF3CF" stroke="#8A5A00" stroke-width="1.5" stroke-linejoin="round"/>';
 function carteComplete(k,ok=1){const eq=k[0]==='e',x=k.slice(2),n=eq?4:5,t=eq?'ÉQUIPE COMPLÈTE':'CHAMPIONNAT COMPLET';return `<svg viewBox="0 0 120 168" role="img" aria-label="${esc(x)}, ${ok?'':'à débloquer, '}${t.toLowerCase()}" class="cj c${ok?n:0}"><path d="${ECU}" ${ok?`fill="url(#b${n})"`:`fill="#0E1845" stroke="url(#b${n})" stroke-width="2.5"`}/>${ok?`<path d="${ECUI}" fill="url(#f${n})"/><g clip-path="url(#fc)">${RAYONS}</g>`:''}${eq?blason(maill(x),24,82):`<g${ok?'':' opacity=".35"'}>${COUPE}</g>`}<text x="60" y="130" font-size="${taille(x,20,74)}" class="t" style="fill:${ok&&!eq?'#4A3208':'#fff'}">${esc(x)}</text><text x="60" y="${eq?142:139}" font-size="${eq?6.6:4.8}" class="p" style="fill:${ok&&!eq?'#4A3208':'#fff'};opacity:.95">${t}</text></svg>`}
 const carteDeC=(k,titre)=>{const eq=k[0]==='e',x=k.slice(2);return {svg:carteComplete(k),dos:'',titre,niv:eq?4:5,ori:`<b>${esc(x)}</b><span>${eq?'Tu as toute l’équipe':'Tu as toutes les équipes'}</span>`,cre:'',j:null}};
-function possede(){let A=null;try{A=JSON.parse(L0('album'))}catch{}const neuf=!A?.L;if(neuf)A={v:REGLE,L:[],dep:{}};let rg=A.v!==REGLE;const cle=i=>PIECES[i]&&PIECES[i].e+'|'+PIECES[i].m;for(const o of A.L){const c=cle(o.i);if(!o.c){if(c){o.c=c;rg=1}}else if(o.c!==c){const j=PIECES.findIndex((p,i)=>cle(i)===o.c);if(j>=0){o.i=j;rg=1}}}const L=A.L,B0=A.B?.length,B=A.B||=[{id:'cadeau',d:iso(Date.now()),e:'Cadeau',g:'ton premier booster',t:'Les suivants se gagnent avec les défis de la semaine et la régularité'}],auj='jour|'+iso(Date.now());let bj=0;const jo=auj.slice(5),S=A.S||={d:'',n:0};if(S.d!==jo){bj=1;S.n=S.d===new Date(Date.parse(jo+'T12:00Z')-864e5).toISOString().slice(0,10)?S.n+1:1;S.d=jo;const x=JOURS.find(x=>S.n%x[0]===0);if(x)B.push({id:'serie|'+jo,n:x[1],d:jo,e:'Série',g:S.n+' jours de suite',t:'Tu as ouvert l’appli chaque jour'})}if(!B.some(b=>b.id===auj)){bj=1;for(let k=B.length;k--;)if(/^jour/.test(B[k].id))B.splice(k,1);B.push({id:auj,d:auj.slice(5),e:'Booster du jour',g:'gratuit',t:'Un par jour, 3 cartes, à ouvrir avant minuit'})}let eu=new Set(L.map(o=>o.i)),su=new Set(L.map(o=>o.id)),avant=L.length;
- const tire=r=>{const libre=TIRAGE.filter(i=>!eu.has(i)),Q={1:[1,2,3,5],2:[2,1,3,5],3:[3,2,1,5],5:[5,3,2,1]}[r];for(const q of Q){const i=libre.find(i=>PIECES[i].r===q);if(i!=null)return i}},prend=(o,r)=>{const i=tire(r);if(i==null)return;eu.add(i);L.push({...o,i,c:cle(i)})},E=progres(A.dep).filter(o=>!su.has(o.id));
+function possede(){let A=null;try{A=JSON.parse(L0('album'))}catch{}const neuf=!A?.L;if(neuf)A={v:REGLE,L:[],dep:{}};let rg=A.v!==REGLE;const cle=i=>PIECES[i]&&PIECES[i].e+'|'+PIECES[i].m;for(const o of A.L){const c=cle(o.i);if(!o.c){if(c){o.c=c;rg=1}}else if(o.c!==c){const j=PIECES.findIndex((p,i)=>cle(i)===o.c);if(j>=0){o.i=j;rg=1}}}const L=A.L,B0=A.B?.length,B=A.B||=[{id:'cadeau',d:iso(Date.now()),e:'Cadeau',g:'ton premier booster',t:'Les suivants se gagnent avec les défis de la semaine et la régularité'}],auj='jour|'+iso(Date.now());let bj=0;const jo=auj.slice(5),S=A.S||={d:'',n:0};if(S.d!==jo){bj=1;S.n=S.d===new Date(Date.parse(jo+'T12:00Z')-864e5).toISOString().slice(0,10)?S.n+1:1;S.d=jo;const x=JOURS.find(x=>S.n%x[0]===0);if(x)B.push({id:'serie|'+jo,n:x[1],d:jo,e:'Série',g:S.n+' jours de suite',t:'Tu as ouvert l’appli chaque jour'})}if(!B.some(b=>b.id===auj)){bj=1;for(let k=B.length;k--;)if(/^jour/.test(B[k].id))B.splice(k,1);B.push({id:auj,d:auj.slice(5),e:'Booster du jour',g:'gratuit',t:'Un par jour, 3 cartes, à ouvrir avant minuit'})}if(!neuf&&!(A.v>=5)){L1('albumAvant',JSON.stringify(A));const pr=new Set();for(const o of L){for(const q of {1:[1,2,3,5],2:[2,1,3,5],3:[3,2,1,5],5:[5,3,2,1]}[o.r]||[1,2,3,5]){const T=TIRAGE.filter(i=>!pr.has(i)&&PIECES[i].r===q);if(T.length){o.i=pioche(T);break}}pr.add(o.i);o.c=cle(o.i)}rg=1;L1('vues',String(L.length));L1('complets','null');L1('cartesOk',null);L1('cartesNeuf','1')}let eu=new Set(L.map(o=>o.i)),su=new Set(L.map(o=>o.id)),avant=L.length;
+ const tire=r=>{const libre=TIRAGE.filter(i=>!eu.has(i)),Q={1:[1,2,3,5],2:[2,1,3,5],3:[3,2,1,5],5:[5,3,2,1]}[r];for(const q of Q){const T=libre.filter(i=>PIECES[i].r===q);if(T.length)return pioche(T)}},prend=(o,r)=>{const i=tire(r);if(i==null)return;eu.add(i);L.push({...o,i,c:cle(i)})},E=progres(A.dep).filter(o=>!su.has(o.id));
  for(const o of E)if(!o.bo)prend(o,o.r);else if(!B.some(b=>b.id===o.id))B.push({id:o.id,n:o.r,d:o.d,e:o.e,g:o.g,t:o.t});
  if(neuf){L1('vues',String(L.length));L1('complets','null');L1('cartesNeuf','1')}const vues=+L0('vues')||0;if(L.length!==avant||B.length!==B0||bj||rg||neuf){L1('album',JSON.stringify({v:REGLE,L,B,S,dep:A.dep}));L1('cartes',String(L.length))}
  return {L,n:L.length,neuves:L.slice(vues),eu,B,S,reste:B.filter(b=>!b.o)}}
@@ -1138,7 +1228,7 @@ let SN=0;const nivB=b=>b.n||(/^jour/.test(b.id)?1:2),sac=n=>{const c=PAQ[n][3],u
 function ouvreBooster(id){const P=possede(),b=P.B.find(b=>b.id===id&&!b.o);if(!b)return [];const {L,eu}=P,N=[],[nb,CH,ga]=PAQ[nivB(b)],ic=CH[0][0]===5;
  for(let k=0;k<nb;k++){let x=Math.random(),r=1;for(const [q,c] of CH){if(x<c){r=q;break}x-=c}if(ga&&k===nb-1)r=Math.max(r,ga);
   let T=[];for(const q of r===5?[5,3,2,1]:r===3?[3,2,1,5]:ic?[r,1,2,3,5]:[r,1,2,3]){T=TIRAGE.filter(i=>!eu.has(i)&&PIECES[i].r===q);if(T.length)break}if(!T.length)break;
-  const i=T[Math.floor(Math.random()*T.length)];eu.add(i);N.push({id:'bo|'+id+'|'+k,i,d:iso(Date.now()),e:'Booster',s:'',g:b.g,r:PIECES[i].r,t:b.t})}
+  const i=pioche(T);eu.add(i);N.push({id:'bo|'+id+'|'+k,i,d:iso(Date.now()),e:'Booster',s:'',g:b.g,r:PIECES[i].r,t:b.t})}
  N.sort((a,b)=>a.r-b.r);L.push(...N);b.o=1;L1('album',JSON.stringify({v:REGLE,L,B:P.B,S:P.S,dep:JSON.parse(L0('album')).dep}));L1('cartes',String(L.length));L1('vues',String(L.length));setTimeout(sauveCartes,1500);return N}
 /* Sauvegarde dans le Journal, onglet « Cartes OL ». Rien n'y est jamais effacé. Téléphone neuf : les cartes du Journal passent devant celles que la page vient de tirer. */
 const neufTel=()=>!GAS&&(!L0('album')||L0('cartesNeuf')==='1');
@@ -1146,9 +1236,9 @@ function fusion(R){let A=null;try{A=JSON.parse(L0('album'))}catch{}const nt=neuf
  for(const b of [...(A?.B||[]),...(R.B||[])]){const x=B.get(b.id);if(!x)B.set(b.id,b);else if(b.o)x.o=1}
  const S=[A?.S,R.S].filter(x=>x?.d).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.n-a.n)[0],plus=nt?L.length:(+L0('vues')||0)+L.length-J.length;
  if(!L.length&&!B.size)return;if(L1('album',JSON.stringify({v:REGLE,L,...B.size?{B:[...B.values()]}:{},...S?{S}:{},dep:A?.dep||{}}))){L1('cartes',String(L.length));L1('vues',String(plus));if(nt)L1('complets','null')}}
-async function rends(){try{const R=await api('cartes',null);if(!Array.isArray(R?.L))return 0;if(R.L.length)fusion(R);L1('cartesNeuf',null);return 1}catch{return 0}}
+async function rends(){try{const R=await api('cartes','S2:');if(!Array.isArray(R?.L))return 0;if(R.L.length)fusion(R);L1('cartesNeuf',null);return 1}catch{return 0}}
 let enC=0;
-async function sauveCartes(){if(GAS||!D||D.hors||enC||!L0('album'))return;enC=1;try{if(neufTel()&&!await rends())return;const P=possede(),q=JSON.stringify({L:P.L,B:P.B.map(b=>b.o?{id:b.id,o:1}:b),S:P.S}),sig=P.L.length+'|'+P.B.length+'|'+P.reste.length+'|'+P.S.d;if(L0('cartesOk')===sig)return;const R=await api('cartes',q);if(!Array.isArray(R?.L))return;fusion(R);if(!R.L.length)L1('cartesOk',sig)}catch{}finally{enC=0}}
+async function sauveCartes(){if(GAS||!D||D.hors||enC||!L0('album'))return;enC=1;try{if(neufTel()&&!await rends())return;const P=possede(),q=JSON.stringify({L:P.L,B:P.B.map(b=>b.o?{id:b.id,o:1}:b),S:P.S}),sig=P.L.length+'|'+P.B.length+'|'+P.reste.length+'|'+P.S.d;if(L0('cartesOk')===sig)return;const R=await api('cartes','S2:'+q);if(!Array.isArray(R?.L))return;fusion(R);if(!R.L.length)L1('cartesOk',sig)}catch{}finally{enC=0}}
 const plB=n=>n+' booster'+(n>1?'s':'');
 /* Écran d'un booster fermé, puis ses cartes une par une, la plus rare en dernier. */
 function booster(){const R=possede().reste,b=R[0];if(!b)return;$('#gc')?.remove();const f=document.createElement('div'),fin=()=>{f.remove();removeEventListener('keydown',tch,true)},tch=e=>{if(e.key==='Escape'){e.stopPropagation();fin()}};let va=0;f.id='gc';f.className='g'+nivB(b)+' pack';f.setAttribute('role','dialog');f.setAttribute('aria-label','Booster');
@@ -1159,7 +1249,7 @@ const bandeB=()=>{const R=possede().reste,n=R.length,q=[5,3,2,1].map(k=>[k,R.fil
 const cadreSem=()=>{possede();return SEM.length?`<section class="sec sem nuit"><h3>Défis de la semaine</h3><p class="mut">Un booster argent par défi, un booster or en plus si tu fais les trois</p><div class="niv3">${SEM.map(x=>`<div class="${x.ok?'fait':''}">${sac(2)}<span><b>${esc(x.t)}</b>${x.ok?'Réussi, booster gagné':num(+x.v.toFixed(1))+' sur '+num(x.c)}<i class="bv"><i style="width:${100*x.v/x.c}%"></i></i></span>${x.ok?'<em>✓</em>':''}</div>`).join('')}</div></section>`+cadreSerie():''};
 const piece=(i,ok=1,dos=0)=>{const p=PIECES[i];return vignette(p.n,p.m,p.e,ok?p.r:0,p.m,p.r,dos)},ecusson=g=>{const E=MAIL[g]?[g]:[...new Set(PIECES.filter(p=>p.g===g).map(p=>p.e))].slice(0,3);return `<span class="ecs n${E.length}" aria-hidden="true">${E.map(e=>`<img src="${esc(BLASON[e])}" alt="" class="${SOMBRE.has(e)?'inv':''}" onerror="this.remove()">`).join('')}</span>`},fondE=e=>{const [c,t,,B]=MAIL[e];return `--e:linear-gradient(135deg,${c},${B.length?B.at(-1)[2]:c})`};
 const origine=o=>o.d?`<b>${esc(o.e)}, ${esc(o.g)}</b><span>${o.s?esc(o.s)+', le':'Le'} ${quandLe(o.d)}</span><span>${esc(o.t||'')}</span>`:'<b>Gagnée sur un ancien bilan</b><span>Il n’est plus dans le carnet.</span>';
-const carteDe=(i,o,titre)=>{const p=PIECES[i];return {svg:piece(i,!!o),dos:o&&joueur(p.m,p.e)?.t&&piece(i,1,1),titre,niv:o?p.r:0,ori:o?origine(o):`<b>Carte ${NIV[p.r-1].toLowerCase()} à gagner</b><span>${REGLES[p.r-1]}</span>`,cre:o?credit(p.m,p.e):'',j:joueur(p.m,p.e)}};
+const carteDe=(i,o,titre)=>{const p=PIECES[i];return {svg:piece(i,!!o),dos:o&&joueur(p.m,p.e)?.t&&piece(i,1,1),titre,niv:o?p.r:0,ori:o?origine(o)+(p.x?'<span>A quitté le club depuis, ta carte reste à toi.</span>':''):`<b>Carte ${NIV[p.r-1].toLowerCase()} à gagner</b><span>${REGLES[p.r-1]}</span>`,cre:o?credit(p.m,p.e):'',j:joueur(p.m,p.e)}};
 function voirCarte(i){const o=possede().L.find(o=>o.i===i);grande([carteDe(i,o,o?PIECES[i].m:'Pas encore')])}
 const jeton=r=>r[0]==='b'?sac(+r[1]):`<svg viewBox="0 0 120 168" aria-hidden="true"><path d="${ECU}" fill="url(#b${r})"/><path d="${ECUI}" fill="url(#f${r})"/></svg>`;
 /* Équipe dont on montre le maillot pour un groupe d'icônes. */
@@ -1169,24 +1259,25 @@ function collection(e,lig){const {L,eu,n}=possede(),barre=(a,b)=>`<div class="bv
  const ong=`<div class="ong" role="tablist" aria-label="Championnats"><button role="tab" data-collection aria-selected="${!lig}">Accueil</button><button role="tab" data-ligue="Objectifs" aria-selected="${lig==='Objectifs'}">Objectifs</button>${LIGUES.map(l=>`<button role="tab" data-ligue="${l}" aria-selected="${l===lig}">${CT[l]||l}</button>`).join('')}</div>`,
  tuile=k=>{const a=aNb(k,eu),b=EQUIPES.get(k).I.length;return `<button style="${fondE(maill(k))}" class="${a===b?'plein':''}" data-equipe="${esc(k)}">${ecusson(k)}<b${/ /.test(k)?'':` style="white-space:nowrap${k.length>9?';font-size:'+(k.length>11?17:20)+'px':''}"`}>${esc(k)}</b><span class="mut">${a} / ${b}</span>${barre(a,b)}</button>`};
  let h;
- if(e){const I=EQUIPES.get(e).I,a=aNb(e,eu),ok=K.includes('e:'+e);h=`<div class="ban" style="${fondE(maill(e))}">${ecusson(e)}<b${e.length>10?' style="font-size:38px;max-width:58%"':''}>${esc(e)}</b><span>${plur(a,'carte')} sur ${I.length}${ok?', complet !':''}</span>${barre(a,I.length)}</div><div class="car trois">${ok?`<button data-complet="e:${esc(e)}">${carteComplete('e:'+e)}</button>`:''}${[...I].sort((a,b)=>eu.has(b)-eu.has(a)||PIECES[b].r-PIECES[a].r).map(i=>`<button data-piece="${i}">${piece(i,eu.has(i))}</button>`).join('')}${ok?'':`<div>${carteComplete('e:'+e,0)}</div>`}</div><button class="btn" style="margin-top:18px" data-ligue="${lig}">Toutes les équipes</button>`}
+ if(e){const I=EQUIPES.get(e).I,a=aNb(e,eu),ok=K.includes('e:'+e);h=`<div class="ban" style="${fondE(maill(e))}">${ecusson(e)}<b${e.length>10?' style="font-size:38px;max-width:58%"':''}>${esc(e)}</b><span>${plur(a,'carte')} sur ${I.length}${ok?', complet !':''}</span>${barre(a,I.length)}</div><div class="car trois">${ok?`<button data-complet="e:${esc(e)}">${carteComplete('e:'+e)}</button>`:''}${[...I,...L.filter(o=>PIECES[o.i].x&&PIECES[o.i].e===e).map(o=>o.i)].sort((a,b)=>eu.has(b)-eu.has(a)||PIECES[b].r-PIECES[a].r).map(i=>`<button data-piece="${i}">${piece(i,eu.has(i))}</button>`).join('')}${ok?'':`<div>${carteComplete('e:'+e,0)}</div>`}</div><button class="btn" style="margin-top:18px" data-ligue="${lig}">Toutes les équipes</button>`}
  else if(lig==='Objectifs')h=objectifs(L);
  else if(lig){const T=deL(lig).map(x=>x[0]),f=T.filter(k=>K.includes('e:'+k)).length,ok=K.includes('l:'+lig);h=`<div class="lig">${ok?`<button data-complet="l:${lig}">${carteComplete('l:'+lig)}</button>`:carteComplete('l:'+lig,0)}<div><h2>${lig}</h2><p>${plur(nbL(lig),'carte')} sur ${totL(lig)}</p>${barre(nbL(lig),totL(lig))}<p class="mut">${ok?'Tout est complet !':`${plur(f,'équipe')} complète${f>1?'s':''} sur ${T.length}. Finis-les toutes pour débloquer cette carte.`}</p></div></div><div class="eqs">${T.sort((a,b)=>aNb(b,eu)/EQUIPES.get(b).I.length-aNb(a,eu)/EQUIPES.get(a).I.length).map(tuile).join('')}</div>`}
- else{const m=enTete(eu),S=souleve();h=`<p class="mut" style="margin-bottom:10px">${plur(n,'carte')} sur ${PIECES.length}${K.length?`, ${plur(K.filter(k=>k[0]==='e').length,'équipe')} complète${K.length>1?'s':''}`:''}</p>${barre(n,PIECES.length)}${bandeB()}${cadreSem()}${cadreDefis()}${n?`<h2 class="alb">Dernières gagnées</h2><div class="der">${L.slice(-12).reverse().map(o=>`<button data-piece="${o.i}">${piece(o.i)}<small>${o.d?`<b>${esc(o.e)}</b><br>${esc(o.g)}, le ${quandLe(o.d)}`:'Ancien bilan'}</small></button>`).join('')}</div>`:''}${m?`<h2 class="alb">Bientôt complète</h2><div class="eqs une">${tuile(m)}</div>`:''}
+ else{const m=enTete(eu),S=souleve();h=`<p class="mut" style="margin-bottom:10px">${plur(n,'carte')} sur ${TIRAGE.length}${K.length?`, ${plur(K.filter(k=>k[0]==='e').length,'équipe')} complète${K.length>1?'s':''}`:''}</p>${barre(n,TIRAGE.length)}${bandeB()}${cadreSem()}${cadreDefis()}${n?`<h2 class="alb">Dernières gagnées</h2><div class="der">${L.slice(-12).reverse().map(o=>`<button data-piece="${o.i}">${piece(o.i)}<small>${o.d?`<b>${esc(o.e)}</b><br>${esc(o.g)}, le ${quandLe(o.d)}`:'Ancien bilan'}</small></button>`).join('')}</div>`:''}${m?`<h2 class="alb">Bientôt complète</h2><div class="eqs une">${tuile(m)}</div>`:''}
  <h2 class="alb">Championnats</h2><div class="eqs">${LIGUES.map(l=>{const a=nbL(l),b=totL(l);return `<button style="${fondE(maill(ic(l)))}" data-ligue="${l}">${ecusson(ic(l))}<b>${CT[l]||l}</b><span class="mut">${a} / ${b}</span>${barre(a,b)}</button>`}).join('')}</div>
- <h2 class="alb">En savoir plus</h2><details class="pli"><summary>Les quatre raretés</summary><div class="niv3">${[1,2,3,5].map(r=>{const T=PIECES.map((p,i)=>[p.r,i]).filter(x=>x[0]===r);return `<div>${jeton(r)}<span><b>${NIV[r-1]}</b>${REGLES[r-1]}</span><em>${T.filter(x=>eu.has(x[1])).length} / ${T.length}</em></div>`}).join('')}</div><button class="btn pale" style="margin-top:12px" data-ligue="Objectifs">Voir tous les objectifs</button></details>
+ <h2 class="alb">En savoir plus</h2><details class="pli"><summary>Les quatre raretés</summary><div class="niv3">${[1,2,3,5].map(r=>{const T=TIRAGE.map(i=>[PIECES[i].r,i]).filter(x=>x[0]===r);return `<div>${jeton(r)}<span><b>${NIV[r-1]}</b>${REGLES[r-1]}</span><em>${T.filter(x=>eu.has(x[1])).length} / ${T.length}</em></div>`}).join('')}</div><button class="btn pale" style="margin-top:12px" data-ligue="Objectifs">Voir tous les objectifs</button></details>
  ${S.length?`<details class="pli"><summary>Ce que tu as soulevé</summary><p>${num(+S.reduce((a,x)=>a+x.t,0).toFixed(1))} tonnes depuis le début, ${(q=>q?('plus que '+q[1]).replace('que un','qu’un'):'ça commence')(equiv(S.reduce((a,x)=>a+x.t,0)))}.</p>${S.map(x=>{const q=equiv(x.t),z=LOURD.find(y=>x.t<y[0]);return `<div class="sou"><b>${esc(x.n)}</b><em>${num(+x.t.toFixed(1))} t</em>${z?barre(x.t,z[0]):''}<span class="mut">${q?'Déjà '+q[1]:'En route'}${z?`, ${z[1]} à ${num(z[0])} t`:''}</span></div>`}).join('')}</details>`:''}
  <button class="btn pale" style="margin-top:14px" data-trophees>Trophées et légendes</button>`}
  $('#sheet').innerHTML=`<div class="sheet nuit" role="dialog" aria-label="Collection"><div class="in" id="col"><div class="top row"><h1>Collection</h1><button class="x" data-x aria-label="Fermer">×</button></div>${ong}${h}<button class="btn pale" style="margin-top:12px" data-x>Fermer</button></div></div>`;$('.sheet').scrollTop=0;$('.ong [aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
+const chance=(i,n)=>{const p=PIECES[i],[nb,CH]=PAQ[n],c=(CH.find(x=>x[0]===p.r)||[0,0])[1],S=TIRAGE.reduce((a,j)=>a+(PIECES[j].r===p.r?poidsC(j):0),0);return 1-(1-c*poidsC(i)/S)**nb},CHERS=()=>'Dans un booster argent : '+['PSG|Dembélé','Real Madrid|Mbappé'].map(k=>{const i=TIRAGE.find(i=>PIECES[i].e+'|'+PIECES[i].m===k);return i==null?'':k.split('|')[1]+', 1 chance sur '+nf(Math.round(1/chance(i,2)))}).filter(Boolean).join(' ; ')+'.';
 function objectifs(L){const F=objectifsFaits().faits,nb=q=>L.filter(o=>q.test(o.id)).length,li=(r,n,t,ok)=>`<div class="${ok?'fait':''}">${jeton(r)}<span><b>${n}</b>${t}</span>${ok?'<em>✓</em>':''}</div>`,bloc=(t,f)=>{const T=OBJ.filter(o=>o[3]===f);return `<details class="pli"><summary>${t}<small>${T.filter(o=>F.has(o[0])).length} / ${T.length}</small></summary><div class="niv3">${[...T].sort((a,b)=>F.has(a[0])-F.has(b[0])).map(o=>li(REGU.includes(f)?'b'+o[2]:o[2],o[1],F.has(o[0])?'Fait le '+quandLe(F.get(o[0])):REGU.includes(f)?'Booster '+NIV[o[2]-1].toLowerCase():NIV[o[2]-1],F.has(o[0]))).join('')}</div></details>`};
- return `${cadreSem()}<p class="mut" style="margin:10px 4px 0">Un booster bronze gratuit chaque jour, il ne s’accumule pas.</p><details class="pli" style="margin-top:12px"><summary>Les quatre boosters</summary><div class="niv3">${[1,2,3,5].map(n=>`<div>${sac(n)}<span><b>${NIV[n-1]}, ${PAQ[n][0]} cartes${PAQ[n][2]?', dont '+(n===5?'une icône sûre':'une or ou mieux'):''}</b>${['Le booster du jour','Un défi de la semaine, 7 jours de connexion, petits objectifs de régularité','Les trois défis de la semaine, 30 jours de connexion, gros objectifs de régularité','','100 jours de connexion, 300 séances ou 39 semaines d’affilée'][n-1]}<br>${PAQ[n][1].map(([q,c])=>NIV[q-1].toLowerCase()+' '+Math.round(100*c)+' %').join(', ')}</span></div>`).join('')}</div></details><h2 class="alb">Autres défis boosters</h2><div class="niv3">${li('b2','5 séances de plus','Tous types confondus')}</div>${cadreDefis()}<h2 class="alb">Défis joueurs, à refaire autant que tu veux</h2><div class="niv3">${li(2,'Une charge jamais faite','Une carte par exercice et par séance')}${li(1,'3 répétitions de plus par série','Sur la même charge')}</div>
+ return `${cadreSem()}<p class="mut" style="margin:10px 4px 0">Un booster bronze gratuit chaque jour, il ne s’accumule pas.</p><details class="pli" style="margin-top:12px"><summary>Les quatre boosters</summary><div class="niv3">${[1,2,3,5].map(n=>`<div>${sac(n)}<span><b>${NIV[n-1]}, ${PAQ[n][0]} cartes${PAQ[n][2]?', dont '+(n===5?'une icône sûre':'une or ou mieux'):''}</b>${['Le booster du jour','Un défi de la semaine, 7 jours de connexion, petits objectifs de régularité','Les trois défis de la semaine, 30 jours de connexion, gros objectifs de régularité','','100 jours de connexion, 300 séances ou 39 semaines d’affilée'][n-1]}<br>${PAQ[n][1].map(([q,c])=>NIV[q-1].toLowerCase()+' '+Math.round(100*c)+' %').join(', ')}</span></div>`).join('')}</div><p class="mut" style="margin:12px 4px 0">À niveau égal, plus un joueur vaut cher, plus il est dur à tirer. Valeurs Transfermarkt de juillet 2026 : or dès 50 M€, argent dès 15 M€. ${CHERS()}</p></details><h2 class="alb">Autres défis boosters</h2><div class="niv3">${li('b2','5 séances de plus','Tous types confondus')}</div>${cadreDefis()}<h2 class="alb">Défis joueurs, à refaire autant que tu veux</h2><div class="niv3">${li(2,'Une charge jamais faite','Une carte par exercice et par séance')}${li(1,'3 répétitions de plus par série','Sur la même charge')}</div>
  <h2 class="alb">Une seule fois</h2><p class="mut" style="margin:0 0 12px">${F.size} faits sur ${OBJ.length}</p>${FAM.map(bloc).join('')}
  <details class="pli"><summary>Sur chaque exercice</summary><div class="niv3">${li(3,'+25, 50 et 75 % de ta première charge','Sur chaque exercice')}${li(5,'Le double de ta première charge','Sur chaque exercice')}${FOIS.map(([n,q])=>li(q,n+' séances avec le même exercice','Sur chaque exercice')).join('')}${LOURD.filter(x=>x[2]).map(x=>li(x[2],num(x[0])+' tonnes sur un exercice',('Autant que '+x[1]).replace('que un','qu’un'))).join('')}</div></details><p class="mut" style="margin:12px 4px">Plusieurs paliers uniques passés d’un coup donnent une seule carte, la plus rare.</p>`}
 /* Ce que la séance vient de rapporter : cartes de la collection, puis cartes spéciales des trophées. */
 function butin(){const C=possede(),G=palmares().gagne,K=complets(C.eu);let V=null;try{V=JSON.parse(L0('complets'))}catch{}const N=V?K.filter(k=>!V.includes(k)):[];L1('complets',JSON.stringify([...new Set([...V||[],...K])]));L1('vues',String(C.n));return {C:C.neuves,G,N}}
 /* Accueil : les trois dernières cartes et l'accès à la collection. */
 function carteCol(){const {L,n}=possede(),T=L.slice(-3).reverse(),z=T[0];let g=0;try{g=Object.values(JSON.parse(L0('trophees'))||{}).reduce((a,x)=>a+x,0)}catch{}
- return `<div class="sec acol nuit"><button data-collection aria-label="Ouvrir la collection, ${n} cartes sur ${PIECES.length}"><span class="evt" aria-hidden="true">${T.length?T.map(o=>piece(o.i)).join(''):piece(TIRAGE[0],0)}</span><span class="txt"><h3>Collection</h3><b class="n">${n}<small> / ${PIECES.length}</small></b>${z?.d?`<span class="mut">Dernière : ${esc(PIECES[z.i].m)}, ${esc(z.e)} ${esc(z.g)}</span>`:''}</span></button><button class="btn pale" data-trophees>Trophées${g?`, ${g} sur ${TROS.length*4}`:''}</button></div>`}
+ return `<div class="sec acol nuit"><button data-collection aria-label="Ouvrir la collection, ${n} cartes sur ${TIRAGE.length}"><span class="evt" aria-hidden="true">${T.length?T.map(o=>piece(o.i)).join(''):piece(TIRAGE[0],0)}</span><span class="txt"><h3>Collection</h3><b class="n">${n}<small> / ${TIRAGE.length}</small></b>${z?.d?`<span class="mut">Dernière : ${esc(PIECES[z.i].m)}, ${esc(z.e)} ${esc(z.g)}</span>`:''}</span></button><button class="btn pale" data-trophees>Trophées${g?`, ${g} sur ${TROS.length*4}`:''}</button></div>`}
 function palmares(){let n=0,v=0,q=0,dc=0;for(const [t] of TYPES)for(const [ro] of rooms()){const H=histo(t,ro),vu=new Set();for(const [,b] of H)if(b.some(z=>fait(z[1]))){n++;v+=b.reduce((a,z)=>a+volumeDe(z[1]),0)}
   for(const x of book(t,ro)){const e=exo(x.n);if(vu.has(e))continue;vu.add(e);const P=suite(x,H);P.forEach((_,i)=>monte(P.slice(0,i+1))&&q++);if(DC(e))for(const p of P)dc=Math.max(dc,p.f.k||0)}}
  const af=objectifsFaits().faits,V={seances:n,tonnes:v/1000,charges:q,couche:dc,semaines:Math.max(0,...[...af.keys()].filter(k=>k.startsWith('aff|')).map(k=>+k.slice(4)))};let G={};try{G=JSON.parse(L0('trophees'))||{}}catch{}
